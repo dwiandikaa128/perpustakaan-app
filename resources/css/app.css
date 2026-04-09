@@ -1,0 +1,79 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* Pagination Overrides */
+.pagination-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-top: 1px solid #f3f4f6;
+    padding-top: 15px;
+    margin-top: 20px;
+    font-size: 0.9em;
+}
+
+.pagination {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 4px;
+}
+
+.pagination li {
+    margin: 0;
+    list-style: none; /* override bullets */
+}
+
+.pagination li::marker {
+    content: ''; /* Ensure bullets are completely hidden */
+    display: none;
+}
+
+.page-item .page-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 6px;
+    background-color: transparent;
+    border: 1px solid transparent;
+    color: #4b5563;
+    text-decoration: none;
+    transition: all 0.2s;
+    font-weight: 500;
+}
+
+.page-item .page-link:hover {
+    background-color: #f3f4f6;
+    color: #111827;
+}
+
+.page-item.active .page-link {
+    background-color: #2563eb;
+    color: white;
+    border-color: #2563eb;
+    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+}
+
+.page-item.disabled .page-link {
+    color: #9ca3af;
+    pointer-events: none;
+    background-color: transparent;
+}
+
+.text-muted.small {
+    color: #6b7280;
+    font-size: 0.85em;
+}
